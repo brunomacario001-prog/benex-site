@@ -1,549 +1,142 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>BeneX | Automação e Inteligência Artificial</title>
-    <meta name="description" content="Conheça a BeneX: soluções em automação, inteligência artificial e tecnologia para simplificar processos e apoiar negócios.">
-    <meta name="robots" content="noindex, nofollow">
-
-    <!-- Otimização de Carregamento de Fontes -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-
-    <style>
-        :root {
-            --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
-            --font-mono: 'JetBrains Mono', monospace;
-            --bg-color: #0a0a0a;
-            --card-bg: #111111;
-            --border-color: #222222;
-            --primary-color: #6366f1;
-            --primary-gradient: linear-gradient(90deg, #818cf8, #c084fc);
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: var(--font-sans);
-        }
-
-        code, pre, kbd, samp {
-            font-family: var(--font-mono);
-        }
-
-        body {
-            background: var(--bg-color);
-            color: #fff;
-            overflow-x: hidden;
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-        }
-
-        .bg {
-            position: fixed;
-            inset: 0;
-            background: 
-                radial-gradient(600px at 20% 10%, rgba(99, 102, 241, 0.15), transparent),
-                radial-gradient(800px at 80% 90%, rgba(168, 85, 247, 0.12), transparent);
-            z-index: 0;
-            pointer-events: none;
-        }
-
-        nav {
-            position: relative;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 24px 5%;
-            max-width: 1200px;
-            width: 100%;
-            margin: 0 auto;
-            z-index: 1;
-        }
-
-        .logo {
-            font-weight: 800;
-            font-size: 22px;
-            letter-spacing: -0.5px;
-        }
-
-        .logo span {
-            color: var(--primary-color);
-        }
-
-        .badge {
-            font-size: 12px;
-            border: 1px solid var(--border-color);
-            background: var(--card-bg);
-            padding: 6px 12px;
-            border-radius: 999px;
-            color: #888;
-        }
-
-        .hero {
-            position: relative;
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 80px 5% 40px;
-            text-align: center;
-            z-index: 1;
-        }
-
-        h1 {
-            font-size: 56px;
-            font-weight: 800;
-            line-height: 1.05;
-            letter-spacing: -2px;
-            max-width: 800px;
-            margin: 0 auto;
-        }
-
-        h1 span {
-            background: var(--primary-gradient);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        .sub {
-            color: #888;
-            font-size: 18px;
-            max-width: 600px;
-            margin: 24px auto 36px;
-            line-height: 1.5;
-        }
-
-        .ctas {
-            display: flex;
-            gap: 12px;
-            justify-content: center;
-            flex-wrap: wrap;
-        }
-
-        .btn {
-            padding: 14px 24px;
-            border-radius: 12px;
-            font-weight: 600;
-            text-decoration: none;
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            transition: all 0.2s ease;
-            cursor: pointer;
-            border: none;
-            font-size: 14px;
-        }
-
-        .btn-primary {
-            background: #fff;
-            color: #000;
-        }
-
-        .btn-primary:hover {
-            background: #e5e5e5;
-            transform: translateY(-1px);
-        }
-
-        .btn-sec {
-            background: #1a1a1a;
-            color: #fff;
-            border: 1px solid #2a2a2a;
-        }
-
-        .btn-sec:hover {
-            background: #222;
-            transform: translateY(-1px);
-        }
-
-        .features {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-            gap: 16px;
-            max-width: 1200px;
-            width: 100%;
-            margin: 60px auto;
-            padding: 0 5%;
-            position: relative;
-            z-index: 1;
-        }
-
-        .card {
-            background: var(--card-bg);
-            border: 1px solid #1e1e1e;
-            border-radius: 16px;
-            padding: 24px;
-            transition: border-color 0.2s;
-        }
-
-        .card:hover {
-            border-color: #2a2a2a;
-        }
-
-        .card h3 {
-            font-size: 16px;
-            margin-bottom: 8px;
-        }
-
-        .card p {
-            color: #777;
-            font-size: 14px;
-            line-height: 1.5;
-        }
-
-        .stack {
-            display: flex;
-            gap: 8px;
-            justify-content: center;
-            flex-wrap: wrap;
-            margin: 40px 0;
-            position: relative;
-            z-index: 1;
-        }
-
-        .stack span {
-            background: var(--card-bg);
-            border: 1px solid var(--border-color);
-            padding: 6px 12px;
-            border-radius: 999px;
-            font-size: 12px;
-            color: #666;
-        }
-
-        footer {
-            margin-top: auto;
-            position: relative;
-            text-align: center;
-            padding: 40px 5%;
-            color: #444;
-            font-size: 13px;
-            border-top: 1px solid #111;
-            z-index: 1;
-        }
-
-        footer a {
-            color: #666;
-            text-decoration: none;
-            transition: color 0.2s;
-        }
-
-        footer a:hover {
-            color: #aaa;
-        }
-
-        /* --- INTERFACE DO CHAT DE IA --- */
-        .chat-container {
-            position: fixed;
-            bottom: 24px;
-            right: 24px;
-            width: 380px;
-            height: 500px;
-            background: var(--card-bg);
-            border: 1px solid var(--border-color);
-            border-radius: 16px;
-            display: flex;
-            flex-direction: column;
-            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6);
-            z-index: 100;
-            overflow: hidden;
-            backdrop-filter: blur(10px);
-        }
-
-        .chat-header {
-            background: #16161a;
-            padding: 16px;
-            border-bottom: 1px solid var(--border-color);
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .chat-header h4 {
-            font-size: 14px;
-            font-weight: 600;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .chat-header h4::before {
-            content: "";
-            display: inline-block;
-            width: 8px;
-            height: 8px;
-            background: #10b981;
-            border-radius: 50%;
-            box-shadow: 0 0 8px #10b981;
-        }
-
-        .chat-messages {
-            flex: 1;
-            padding: 16px;
-            overflow-y: auto;
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-            font-size: 14px;
-            line-height: 1.5;
-            scroll-behavior: smooth;
-        }
-
-        .msg {
-            max-width: 85%;
-            padding: 10px 14px;
-            border-radius: 12px;
-            word-wrap: break-word;
-        }
-
-        .msg-user {
-            background: var(--primary-color);
-            color: #fff;
-            align-self: flex-end;
-            border-bottom-right-radius: 2px;
-        }
-
-        .msg-ia {
-            background: #1a1a1a;
-            border: 1px solid var(--border-color);
-            color: #eee;
-            align-self: flex-start;
-            border-bottom-left-radius: 2px;
-            white-space: pre-wrap;
-        }
-
-        .chat-input-area {
-            padding: 12px;
-            background: #16161a;
-            border-top: 1px solid var(--border-color);
-            display: flex;
-            gap: 8px;
-        }
-
-        .chat-input {
-            flex: 1;
-            background: #0a0a0a;
-            border: 1px solid #2a2a2a;
-            border-radius: 8px;
-            padding: 10px 12px;
-            color: #fff;
-            font-size: 14px;
-            outline: none;
-            transition: border-color 0.2s;
-        }
-
-        .chat-input:focus {
-            border-color: var(--primary-color);
-        }
-
-        .btn-send {
-            background: #fff;
-            color: #000;
-            border: none;
-            padding: 0 16px;
-            border-radius: 8px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: background 0.2s;
-        }
-
-        .btn-send:hover {
-            background: #e5e5e5;
-        }
-
-        .btn-send:disabled {
-            background: #333;
-            color: #666;
-            cursor: not-allowed;
-        }
-
-        @media(max-width: 600px) {
-            h1 { font-size: 36px; }
-        }
-
-        @media(max-width: 450px) {
-            .chat-container {
-                width: calc(100% - 32px);
-                right: 16px;
-                bottom: 16px;
-                height: 420px;
-            }
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BeneX | Soluções digitais e projetos de tecnologia</title>
+  <meta name="description" content="A BeneX desenvolve sites profissionais, automações e projetos de tecnologia para transformar ideias em soluções práticas.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#f4f6f8">
+  <link rel="canonical" href="https://benex.net.br/">
+  <style>
+    :root{--page:#f4f6f8;--ink:#172033;--muted:#5d6878;--panel:#172033;--panel-2:#202d43;--line:#dce2e9;--white:#f4f6f8;--soft:#aeb9c9;--accent:#54718e;--radius:18px;--content:1160px}
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth;scroll-padding-top:90px}
+    body{font-family:Inter,"Segoe UI",Arial,sans-serif;background:var(--page);color:var(--ink);line-height:1.65}
+    a{color:inherit}
+    .wrap{width:min(var(--content),calc(100% - 48px));margin-inline:auto}
+    .brand{display:inline-flex;align-items:center;text-decoration:none;font-size:34px;font-weight:850;letter-spacing:-1.8px;line-height:1}
+    .marca-b{background:linear-gradient(135deg,#d3d3a9 35%,#1c79fc 80%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+    .marca-x{background:linear-gradient(135deg,#f7ff0b 35%,#fe1717 80%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+    .marca-ene{color:#f4f6f8}
+    .site-header{position:sticky;top:0;z-index:10;background:rgba(244,246,248,.94);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+    .nav{min-height:82px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+    .nav-links{display:flex;align-items:center;gap:28px}
+    .nav-links a{text-decoration:none;color:#465164;font-size:14px;font-weight:650}
+    .nav-links a:hover,.nav-links a:focus-visible{color:#111827}
+    .hero{background:var(--panel);color:var(--white);padding:clamp(76px,10vw,132px) 0 100px;position:relative;overflow:hidden}
+    .hero:after{content:"";position:absolute;width:460px;height:460px;border:1px solid rgba(255,255,255,.08);border-radius:50%;right:-160px;top:-190px;box-shadow:0 0 0 55px rgba(255,255,255,.025),0 0 0 110px rgba(255,255,255,.02);pointer-events:none}
+    .hero-inner{position:relative;z-index:1;max-width:850px}
+    .eyebrow{text-transform:uppercase;letter-spacing:2.2px;font-size:12px;font-weight:750;color:#bdc9d8;margin-bottom:18px}
+    h1{font-size:clamp(42px,7vw,76px);line-height:1.06;letter-spacing:-2.8px;max-width:850px}
+    .hero-copy{max-width:650px;color:#c0cad8;font-size:clamp(17px,2vw,20px);margin:25px 0 32px}
+    .actions{display:flex;gap:12px;flex-wrap:wrap}
+    .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 22px;border-radius:10px;text-decoration:none;font-weight:750;font-size:14px;transition:transform .2s,background .2s,border-color .2s}
+    .btn:hover{transform:translateY(-2px)}
+    .btn-light{background:#f4f6f8;color:#172033}
+    .btn-outline{border:1px solid #64748b;color:#fff}
+    .section{padding:82px 0}
+    .section-heading{max-width:720px;margin-bottom:36px}
+    .kicker{font-size:12px;text-transform:uppercase;letter-spacing:2px;font-weight:800;color:#63748a;margin-bottom:10px}
+    h2{font-size:clamp(30px,4vw,44px);line-height:1.15;letter-spacing:-1.2px}
+    .lead{color:var(--muted);font-size:18px;margin-top:15px}
+    .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+    .panel{background:var(--panel);color:var(--white);border:1px solid #29364a;border-radius:var(--radius);padding:30px;display:flex;flex-direction:column;min-height:290px}
+    .panel .tag{font-size:11px;text-transform:uppercase;letter-spacing:1.5px;color:#aab8cb;font-weight:750;margin-bottom:16px}
+    .panel h3{font-size:23px;line-height:1.2;margin-bottom:13px}
+    .panel p{color:#b7c2d1;font-size:15px;margin-bottom:24px}
+    .panel a{color:#fff;text-decoration:none;font-weight:750;font-size:14px;margin-top:auto}
+    .panel a:hover{text-decoration:underline}
+    .services{background:#e9edf2}
+    .service-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+    .service{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:28px}
+    .service h3{font-size:21px;margin-bottom:12px}
+    .service p{color:var(--muted);font-size:15px}
+    .price{font-weight:800;font-size:19px;margin:18px 0 6px}
+    .fine{font-size:13px!important;color:#7b8796!important}
+    .about{display:grid;grid-template-columns:.8fr 1.2fr;gap:55px;align-items:start}
+    .about-card{background:var(--panel);color:#f4f6f8;border-radius:var(--radius);padding:34px}
+    .about-card p{color:#c0cad8}
+    .contact{background:var(--panel);color:#fff;border-radius:22px;padding:clamp(28px,5vw,58px);display:grid;grid-template-columns:.9fr 1.1fr;gap:40px}
+    .contact p{color:#bdc8d7;margin-top:12px}
+    .contact a{color:#fff}
+    form{display:grid;gap:13px}
+    input,textarea{width:100%;font:inherit;padding:14px 15px;border:1px solid #3a4960;border-radius:9px;background:#0f1725;color:#fff}
+    input::placeholder,textarea::placeholder{color:#9aa8ba}
+    input:focus,textarea:focus{outline:2px solid #91a8c1;outline-offset:2px}
+    textarea{min-height:130px;resize:vertical}
+    button{font:inherit;border:0;cursor:pointer}
+    .form-button{background:#f4f6f8;color:#172033;border-radius:9px;padding:14px 18px;font-weight:800}
+    .form-note{font-size:12px!important;color:#aab8c8!important}
+    footer{margin-top:80px;background:#101827;color:#aeb9c9;padding:35px 0}
+    .footer-row{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+    footer .brand{font-size:26px}
+    footer a{color:#d8e0e9;text-decoration:none}
+    .footer-links{display:flex;gap:20px;flex-wrap:wrap;font-size:13px}
+    :focus-visible{outline:3px solid #54718e;outline-offset:3px}
+    @media(max-width:850px){.grid,.service-grid{grid-template-columns:1fr 1fr}.about,.contact{grid-template-columns:1fr;gap:28px}}
+    @media(max-width:620px){.wrap{width:min(100% - 32px,var(--content))}.nav{min-height:72px;align-items:flex-start;padding:18px 0;flex-direction:column}.nav-links{gap:18px;flex-wrap:wrap}.nav-links a{font-size:13px}.hero{padding:76px 0}.grid,.service-grid{grid-template-columns:1fr}.section{padding:62px 0}.panel{min-height:0}.hero:after{opacity:.4}footer{margin-top:55px}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
+  </style>
 </head>
 <body>
-    <div class="bg"></div>
-
-    <nav>
-        <div class="logo">Bene<span>X</span></div>
-        <div class="badge">● API Live em api.benex.net.br</div>
+  <header class="site-header">
+    <nav class="nav wrap" aria-label="Navegação principal">
+      <a class="brand" href="/" aria-label="BeneX - início"><span class="marca-b">B</span><span class="marca-ene">ene</span><span class="marca-x">X</span></a>
+      <div class="nav-links">
+        <a href="#projetos">Projetos</a><a href="#servicos">Serviços</a><a href="#sobre">Sobre</a><a href="#contato">Contato</a>
+      </div>
     </nav>
-
-    <main>
-        <section class="hero">
-            <h1>Inteligência Artificial que <span>trabalha por você</span></h1>
-            <p class="sub">Automatize atendimento, vendas e processos. Backend em Python + FastAPI já no ar em api.benex.net.br. Pronto pra escalar de graça.</p>
-            <div class="ctas">
-                <a class="btn btn-primary" href="https://benex.net.br">Acessar App →</a>
-                <a class="btn btn-sec" href="https://benex.net.br">Ver Documentação API</a>
-            </div>
-        </section>
-
-        <section class="features">
-            <article class="card">
-                <h3>⚡ API em Python</h3>
-                <p>FastAPI rodando no Render com docs automático em /docs e /health monitorado.</p>
-            </article>
-            <article class="card">
-                <h3>🏢 Multi-cliente pronto</h3>
-                <p>Arquitetura pronta pra isolar dados por cliente quando ligar o banco Supabase.</p>
-            </article>
-            <article class="card">
-                <h3>💰 Infra grátis</h3>
-                <p>Começou com R$0 de servidor. Só pagou o domínio .net.br. Escala quando faturar.</p>
-            </article>
-        </section>
-
-        <div class="stack">
-            <span>FastAPI</span>
-            <span>Python 3.11</span>
-            <span>Render</span>
-            <span>Vercel</span>
-            <span>Cloudflare</span>
-            <span>Supabase (próximo)</span>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="wrap hero-inner">
+        <p class="eyebrow">Tecnologia com propósito</p>
+        <h1>Ideias que se transformam em soluções digitais.</h1>
+        <p class="hero-copy">A BeneX desenvolve soluções digitais e explora novas possibilidades em automação e inteligência artificial. Nosso ponto de partida é sempre uma necessidade real.</p>
+        <div class="actions"><a class="btn btn-light" href="#projetos">Conheça nossos projetos</a><a class="btn btn-outline" href="#contato">Quero conversar</a></div>
+      </div>
+    </section>
+    <section class="section wrap" id="projetos">
+      <div class="section-heading"><p class="kicker">Pesquisa e desenvolvimento</p><h2>Projetos que apontam para o futuro.</h2><p class="lead">Três frentes com objetivos diferentes, conectadas pela vontade de tornar a tecnologia mais útil, acessível e inteligente.</p></div>
+      <div class="grid">
+        <article class="panel"><p class="tag">Soluções digitais</p><h3>BeneX</h3><p>Criação de sites profissionais, automações e soluções digitais para pequenos negócios e profissionais. O foco é transformar necessidades cotidianas em ferramentas práticas.</p><a href="#servicos">Conheça os serviços →</a></article>
+        <article class="panel"><p class="tag">Automação inteligente</p><h3>Facilitador</h3><p>Conceito de um hub inteligente para integrar dispositivos e rotinas, permitindo controlar a casa por linguagem natural e coordenar ações de forma contextual.</p><a href="#contato">Converse sobre o projeto →</a></article>
+        <article class="panel"><p class="tag">Pesquisa experimental</p><h3>IA inspirada no cérebro</h3><p>Pesquisa de uma arquitetura de inteligência artificial com módulos complementares, aprendizagem e tomada de decisão, buscando eficiência e estabilidade.</p><a href="#contato">Conheça a pesquisa →</a></article>
+      </div>
+    </section>
+    <section class="section services" id="servicos">
+      <div class="wrap">
+        <div class="section-heading"><p class="kicker">O que fazemos</p><h2>Soluções para necessidades reais.</h2><p class="lead">Serviços iniciais da BeneX, com escopo e orçamento definidos conforme cada negócio.</p></div>
+        <div class="service-grid">
+          <article class="service"><h3>Site profissional</h3><p>Site responsivo para apresentar sua empresa, organizar informações e facilitar o contato com clientes.</p><div class="price">A partir de R$ 400</div><p class="fine">Seção adicional a partir de R$ 150. O valor final depende do escopo.</p></article>
+          <article class="service"><h3>Automação de atendimento</h3><p>Menus, respostas frequentes, coleta de informações, encaminhamento para atendentes e fluxos personalizados.</p><div class="price">A partir de R$ 300</div><p class="fine">Planos intermediário e avançado sob orçamento. Mensalidades conforme o nível de serviço.</p></article>
+          <article class="service"><h3>Combo BeneX</h3><p>Uma presença digital integrada a processos de atendimento automatizados, planejada de acordo com a operação da empresa.</p><div class="price">Orçamento personalizado</div><p class="fine">Escopo definido após entender as necessidades do negócio.</p></article>
         </div>
-    </main>
-
-    <!-- COMPONENTE DE CHAT FLUTUANTE DA IA -->
-    <aside class="chat-container">
-        <header class="chat-header">
-            <h4>BeneX AI Studio</h4>
-            <span style="font-size:11px; color:#666;">Llamafile Qwen</span>
-        </header>
-        <div class="chat-messages" id="chatMessages">
-            <div class="msg msg-ia">Olá! Como posso ajudar na automação dos seus processos hoje?</div>
-        </div>
-        <div class="chat-input-area">
-            <input type="text" id="chatInput" class="chat-input" placeholder="Pergunte algo à IA..." onkeydown="if(event.key === 'Enter') enviarMensagemStream()">
-            <button id="btnEnviar" class="btn-send" onclick="enviarMensagemStream()">Enviar</button>
-        </div>
-    </aside>
-
-    <footer>
-        BeneX © 2026 — <a href="https://benex.net.br">Início</a> · <a href="/privacidade.html">Política de Privacidade</a> · benex.net.br
-    </footer>
-
-    <!-- PROGRAMAÇÃO DO STREAM COMPATÍVEL COM LLAMAFILE -->
-    <script>
-        // Porta 8080 (padrão do Llamafile para requisições compatíveis com OpenAI)
-        const LLAMAFILE_API_URL = 'http://localhost:8080/v1/chat/completions'; 
-
-        // Histórico mantido para garantir o contexto das respostas
-        const historicoMensagens = [];
-
-        async function enviarMensagemStream() {
-            const input = document.getElementById('chatInput');
-            const container = document.getElementById('chatMessages');
-            const btn = document.getElementById('btnEnviar');
-            const texto = input.value.trim();
-
-            if (!texto) return;
-
-            // Bloqueia interface durante requisição
-            input.value = '';
-            input.disabled = true;
-            btn.disabled = true;
-
-            // Renderiza mensagem do usuário
-            const userDiv = document.createElement('div');
-            userDiv.className = 'msg msg-user';
-            userDiv.innerText = texto;
-            container.appendChild(userDiv);
-
-            // Salva no histórico local
-            historicoMensagens.push({ role: 'user', content: texto });
-
-            // Elemento da resposta da IA
-            const iaDiv = document.createElement('div');
-            iaDiv.className = 'msg msg-ia';
-            iaDiv.innerText = '...';
-            container.appendChild(iaDiv);
-            container.scrollTop = container.scrollHeight;
-
-            let respostaCompleta = '';
-
-            try {
-                const response = await fetch(LLAMAFILE_API_URL, {
-                    method: 'POST',
-                    headers: { 
-                        'Content-Type': 'application/json',
-                        'Authorization': 'Bearer no-key-required'
-                    },
-                    body: JSON.stringify({
-                        model: 'local-model',
-                        messages: historicoMensagens,
-                        stream: true 
-                    })
-                });
-
-                if (!response.ok) {
-                    throw new Error(`Erro na conexão HTTP: ${response.status}`);
-                }
-
-                const reader = response.body.getReader();
-                const decoder = new TextDecoder('utf-8');
-                iaDiv.innerText = ''; 
-
-                let buffer = ''; // Buffer para acumular fragmentos do stream SSE
-
-                while (true) {
-                    const { done, value } = await reader.read();
-                    if (done) break;
-
-                    buffer += decoder.decode(value, { stream: true });
-                    const linhas = buffer.split('\n');
-                    
-                    // Mantém a última linha incompleta no buffer para o próximo chunk
-                    buffer = linhas.pop() || '';
-
-                    for (const linha of linhas) {
-                        const linhaLimpa = linha.trim();
-                        if (linhaLimpa.startsWith('data: ')) {
-                            const jsonStr = linhaLimpa.replace('data: ', '').trim();
-                            if (jsonStr === '[DONE]') break;
-                            
-                            try {
-                                const json = JSON.parse(jsonStr);
-                                const conteudo = json.choices[0]?.delta?.content;
-                                if (conteudo) {
-                                    respostaCompleta += conteudo;
-                                    iaDiv.innerText = respostaCompleta;
-                                    container.scrollTop = container.scrollHeight;
-                                }
-                            } catch (e) {
-                                // Ignora eventuais fragmentos malformados isolados
-                            }
-                        }
-                    }
-                }
-
-                // Armazena a resposta final no histórico de conversação
-                if (respostaCompleta) {
-                    historicoMensagens.push({ role: 'assistant', content: respostaCompleta });
-                } else {
-                    iaDiv.innerText = "Resposta vazia recebida do servidor local.";
-                }
-
-            } catch (erro) {
-                console.error("Erro no Chat Stream:", erro);
-                iaDiv.innerText = "⚠️ Não foi possível conectar ao Llamafile. Certifique-se de que ele está ativo na porta 8080.";
-            } finally {
-                input.disabled = false;
-                btn.disabled = false;
-                input.focus();
-            }
-        }
-    </script>
+      </div>
+    </section>
+    <section class="section wrap" id="sobre">
+      <div class="about">
+        <div><p class="kicker">Sobre a BeneX</p><h2>Tecnologia que começa entendendo o problema.</h2></div>
+        <div class="about-card"><p>A BeneX nasceu da ideia de que a tecnologia deve facilitar a vida das pessoas e ajudar empresas a trabalharem melhor. Começamos com sites profissionais e automações, enquanto exploramos projetos de pesquisa e desenvolvimento em inteligência artificial e automação inteligente.<br><br>Cada iniciativa respeita seu próprio estágio: oferecemos serviços digitais, desenvolvemos conceitos e conduzimos experimentos para transformar boas ideias em soluções concretas.</p></div>
+      </div>
+    </section>
+    <section class="section wrap" id="contato">
+      <div class="contact">
+        <div><p class="kicker">Contato</p><h2>Vamos transformar uma necessidade em projeto?</h2><p>Conte um pouco sobre sua empresa, ideia ou interesse em parceria. A equipe BeneX poderá avaliar o próximo passo.</p><p>Você também pode escrever para <a href="mailto:contato@benex.net.br">contato@benex.net.br</a>.</p></div>
+        <form action="https://api.web3forms.com/submit" method="POST">
+          <input type="hidden" name="access_key" value="226d2596-700e-4f51-a838-6405ceba5120">
+          <input type="hidden" name="subject" value="Novo contato pelo site BeneX">
+          <input type="hidden" name="from_name" value="Site BeneX">
+          <label><span class="sr-only">Nome ou empresa</span><input name="nome" type="text" placeholder="Nome ou empresa" autocomplete="name" required></label>
+          <label><span class="sr-only">E-mail</span><input name="email" type="email" placeholder="Seu e-mail" autocomplete="email" required></label>
+          <label><span class="sr-only">Mensagem</span><textarea name="mensagem" placeholder="Conte brevemente o que você precisa..." required></textarea></label>
+          <button class="form-button" type="submit">Enviar mensagem</button>
+          <p class="form-note">Ao enviar, suas informações serão usadas para responder à sua solicitação. Consulte a Política de Privacidade.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+  <footer><div class="wrap footer-row"><a class="brand" href="/" aria-label="BeneX"><span class="marca-b">B</span><span class="marca-ene">ene</span><span class="marca-x">X</span></a><div class="footer-links"><a href="/privacidade.html">Política de Privacidade</a><a href="#projetos">Projetos</a><a href="#contato">Contato</a></div><small>© 2026 BeneX. Todos os direitos reservados.</small></div></footer>
 </body>
 </html>
