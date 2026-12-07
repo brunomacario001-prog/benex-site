@@ -1,4 +1,4 @@
-# Site em fase de revisão privada.
-# Esta diretiva orienta mecanismos de busca, mas não controla acesso ao site.
 User-agent: *
-Disallow: /
+Allow: /
+
+Sitemap: https://benex.net.br/sitemap.xml
